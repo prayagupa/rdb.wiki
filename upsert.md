@@ -14,5 +14,5 @@ WHEN MATCHED THEN
     modified_date = S.modified_date
 WHEN NOT MATCHED THEN
 	INSERT (id, ad_id, name, ad_type, status, created_date, modified_date)
-    VALUES(S.id, S.ad_id, S.name, S. ad_type, S.status, S.created_date, S.modified_date);"""
+    VALUES(S.id, S.ad_id, S.name, S.ad_type, S.status, S.created_date, S.modified_date);"""
 ```
