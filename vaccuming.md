@@ -40,8 +40,22 @@ public | 4333001 | prayag_test_events | KEY(user_key) | date_modified | 3 | 100.
 
 ```
 
+```SQL
+SELECT table_id, status, rows, sortedrows, blocks, eventtime
+FROM stl_vacuum;
+
+
+
+109643 | [VacuumBG] Started Delete Only | 4 | 0 | 9 | 2022-12-09 00:16:23.179951
 ```
 
+```SQL
+select *,
+datediff(s,txn_start,getdate())/86400||' days '||datediff(s,txn_start,getdate())%86400/3600||' hrs '||datediff(s,txn_start,getdate())%3600/60||' mins '||datediff(s,txn_start,getdate())%60||' secs' duration 
+from svv_transactions 
+where lockable_object_type='transactionid' and  pid<>pg_backend_pid() 
+order by 3;
 ```
 
-https://docs.aws.amazon.com/redshift/latest/dg/c_loading-data-best-practices.html
+- https://aws.amazon.com/premiumsupport/knowledge-center/redshift-vacuum-performance/
+- https://docs.aws.amazon.com/redshift/latest/dg/c_loading-data-best-practices.html
