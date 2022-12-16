@@ -8,7 +8,7 @@
 vaccum data
 ---
 
-```
+```sql
 select trim(pgdb.datname) as Database,
     trim(a.name) as Table,  ((b.mbytes/part.total::decimal)*100)::decimal(5,2) as pct_of_total, b.mbytes, b.unsorted_mbytes
     from stv_tbl_perm a
@@ -21,7 +21,27 @@ select trim(pgdb.datname) as Database,
     order by 3 desc, db_id, name;
 ```
 
-```
+```SQL
 select * from svv_vacuum_progress;
 ```
+
+```SQL
+SELECT schema, 
+table_id, 
+"table", 
+diststyle, 
+sortkey1, 
+sortkey_num, 
+unsorted, 
+tbl_rows, estimated_visible_rows, stats_off 
+FROM svv_table_info;
+
+public | 4333001 | prayag_test_events | KEY(user_key) | date_modified | 3 | 100.00 | 71850 | 71838
+
+```
+
+```
+
+```
+
 https://docs.aws.amazon.com/redshift/latest/dg/c_loading-data-best-practices.html
