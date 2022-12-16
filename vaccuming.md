@@ -1,8 +1,12 @@
 
-https://stackoverflow.com/a/59205105/432903
-https://www.postgresql.org/docs/current/sql-vacuum.html
-https://stackoverflow.com/a/39589871/432903
-https://stackoverflow.com/a/16649772/432903
+- https://stackoverflow.com/a/59205105/432903
+- https://www.postgresql.org/docs/current/sql-vacuum.html
+- https://stackoverflow.com/a/39589871/432903
+- https://stackoverflow.com/a/16649772/432903
+- https://aws.amazon.com/premiumsupport/knowledge-center/redshift-vacuum-performance/
+
+vaccum data
+---
 
 ```
 select trim(pgdb.datname) as Database,
@@ -17,4 +21,7 @@ select trim(pgdb.datname) as Database,
     order by 3 desc, db_id, name;
 ```
 
+```
+select * from svv_vacuum_progress;
+```
 https://docs.aws.amazon.com/redshift/latest/dg/c_loading-data-best-practices.html
