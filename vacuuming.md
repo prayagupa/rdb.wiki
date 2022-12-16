@@ -1,0 +1,20 @@
+
+https://stackoverflow.com/a/59205105/432903
+https://www.postgresql.org/docs/current/sql-vacuum.html
+https://stackoverflow.com/a/39589871/432903
+https://stackoverflow.com/a/16649772/432903
+
+```
+select trim(pgdb.datname) as Database,
+    trim(a.name) as Table,  ((b.mbytes/part.total::decimal)*100)::decimal(5,2) as pct_of_total, b.mbytes, b.unsorted_mbytes
+    from stv_tbl_perm a
+    join pg_database as pgdb on pgdb.oid = a.db_id
+    join (select tbl, sum(decode(unsorted, 1, 1, 0)) as unsorted_mbytes, count(*) as mbytes
+    from stv_blocklist group by tbl) b on a.id=b.tbl
+    join ( select sum(capacity) as  total
+      from stv_partitions where part_begin=0 ) as part on 1=1
+    where a.slice=0
+    order by 3 desc, db_id, name;
+```
+
+https://docs.aws.amazon.com/redshift/latest/dg/c_loading-data-best-practices.html
