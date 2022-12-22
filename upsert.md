@@ -24,6 +24,9 @@ WHEN NOT MATCHED THEN
 
 Pg update
 ----------
+- https://www.postgresql.org/docs/current/routine-vacuuming.html#VACUUM-FOR-SPACE-RECOVERY
+
+On `UPDATE`, PG rows have `infomask`, `infomask2` and `t_ctid`, where the latter provides the link between the old and the new version of a row.
 
 ```SQL
 INSERT INTO visiting_user(user_name)
@@ -155,3 +158,9 @@ FROM heap_page_item_attrs(get_raw_page('visiting_user', 0), 'visiting_user');
   2 |  757 |    0 | (0,2)  | 3         | 802      | {"\\x02000000","\\x073432","\\x1bbd6c1353930200"}
 (2 rows)
 ```
+
+- `t_ctid` column from the old, deleted tuple is unchanged and there is no link to the new tuple. 
+- The second tuple is not found by the `SELECT ... FOR UPDATE`, since it is “invisible” to the “snapshot” used for scanning the table.
+
+- `infomask`: `HEAP_XMIN_COMMITTED` (`x01000000`) means that the tuple was valid before it was removed
+- `infomask2`: 2 is the number of columns, and `HEAP_KEYS_UPDATED` (`x02000000`) means that the tuple is deleted or updated
