@@ -57,5 +57,10 @@ where lockable_object_type='transactionid' and  pid<>pg_backend_pid()
 order by 3;
 ```
 
+- https://docs.aws.amazon.com/redshift/latest/dg/c_redshift_system_overview.html
 - https://aws.amazon.com/premiumsupport/knowledge-center/redshift-vacuum-performance/
 - https://docs.aws.amazon.com/redshift/latest/dg/c_loading-data-best-practices.html
+- https://docs.aws.amazon.com/redshift/latest/dg/t_Analyzing_tables.html
+- https://docs.aws.amazon.com/redshift/latest/dg/t_Reclaiming_storage_space202.html
+- https://stackoverflow.com/a/39950523/432903
+- https://stackoverflow.com/a/25998765/432903
