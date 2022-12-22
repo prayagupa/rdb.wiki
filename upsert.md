@@ -31,6 +31,9 @@ SELECT ('upaupaupa')
 WHERE NOT EXISTS (SELECT user_name from visiting_user where user_name='upaupaupa');
 ```
 
+There is some way for PostgreSQL to find the new version of an updated row. 
+That is why the experiment returned a result row. 
+
 ```SQL
 -- session1
 BEGIN;
@@ -42,6 +45,13 @@ COMMIT;
 SELECT user_id FROM visiting_user WHERE user_id = 1 FOR UPDATE;
 -- hangs
 
+```
+
+
+There is no connection between the old, deleted row and the newly inserted one in following exp, 
+that’s why we get no result in this case.
+
+```SQL
 -- 
 TRUNCATE visiting_user;
 INSERT INTO visiting_user VALUES ('upaupaupa');
@@ -54,6 +64,7 @@ DELETE FROM visiting_user WHERE user_id = 2;
 
 INSERT INTO visiting_user VALUES (1, 'upaupaupa');
 COMMIT;
+-- no row is returned
 
 
 -- session2
@@ -61,6 +72,45 @@ SELECT user_id FROM visiting_user
 WHERE user_name = 'upaupaupa'
 FOR UPDATE;  
 -- hangs
--- no row is returned
 ```
 
+
+pageinspect
+---
+ 
+
+```SQL
+
+TRUNCATE visiting_user;
+INSERT INTO visiting_user VALUES (1, '42');
+
+CREATE EXTENSION  pageinspect;
+
+SELECT lp,
+       t_xmin AS xmin,
+       t_xmax AS xmax,
+       t_ctid,
+       to_hex(t_infomask2) AS infomask2,
+       to_hex(t_infomask) AS infomask,
+       t_attrs       
+FROM heap_page_item_attrs(get_raw_page('visiting_user', 0), 'visiting_user');
+ lp | xmin | xmax | t_ctid | infomask2 | infomask |                             t_attrs                             
+----+------+------+--------+-----------+----------+-----------------------------------------------------------------
+  1 |  750 |    0 | (0,1)  | 3         | 902      | {"\\x01000000","\\x15757061757061757061","\\x9d0e1bc952930200"}
+ 
+UPDATE visiting_user SET user_name = '2' WHERE user_id = 1;
+
+SELECT lp,
+       t_xmin AS xmin,
+       t_xmax AS xmax,
+       t_ctid,
+       to_hex(t_infomask2) AS infomask2,
+       to_hex(t_infomask) AS infomask,
+       t_attrs       
+FROM heap_page_item_attrs(get_raw_page('visiting_user', 0), 'visiting_user');
+ lp | xmin | xmax | t_ctid | infomask2 | infomask |                      t_attrs                      
+----+------+------+--------+-----------+----------+---------------------------------------------------
+  1 |  753 |  754 | (0,2)  | 4003      | 102      | {"\\x01000000","\\x073432","\\x73299fef52930200"}
+  2 |  754 |    0 | (0,2)  | 8003      | 2802     | {"\\x01000000","\\x0532","\\x73299fef52930200"}
+(2 rows)
+```
