@@ -52,7 +52,7 @@ BEGIN;
  
 DELETE FROM visiting_user WHERE user_id = 2;
 
-INSERT INTO visiting_user VALUES ('upaupaupa');
+INSERT INTO visiting_user VALUES (1, 'upaupaupa');
 COMMIT;
 
 
