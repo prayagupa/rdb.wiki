@@ -64,3 +64,89 @@ order by 3;
 - https://docs.aws.amazon.com/redshift/latest/dg/t_Reclaiming_storage_space202.html
 - https://stackoverflow.com/a/39950523/432903
 - https://stackoverflow.com/a/25998765/432903
+
+
+PG
+---
+
+```SQL
+SELECT 
+t_xmin, 
+t_xmax, 
+tuple_data_split('visiting_user'::regclass, t_data, t_infomask, t_infomask2, t_bits) 
+FROM heap_page_items(get_raw_page('visiting_user', 0));
+
+ t_xmin | t_xmax |                 tuple_data_split                  
+--------+--------+---------------------------------------------------
+    756 |    757 | {"\\x01000000","\\x073432","\\x3a61041253930200"}
+    757 |      0 | {"\\x02000000","\\x073432","\\x1bbd6c1353930200"}
+(2 rows)
+
+postgres=# \x
+Expanded display is on.
+postgres=# select * from pg_class where relname = 'visiting_user';
+-[ RECORD 1 ]-------+--------------
+oid                 | 16415
+relname             | visiting_user
+relnamespace        | 2200
+reltype             | 16417
+reloftype           | 0
+relowner            | 10
+relam               | 2
+relfilenode         | 16469
+reltablespace       | 0
+relpages            | 0
+reltuples           | -1
+relallvisible       | 0
+reltoastrelid       | 0
+relhasindex         | t
+relisshared         | f
+relpersistence      | p
+relkind             | r
+relnatts            | 3
+relchecks           | 0
+relhasrules         | f
+relhastriggers      | f
+relhassubclass      | f
+relrowsecurity      | f
+relforcerowsecurity | f
+relispopulated      | t
+relreplident        | d
+relispartition      | f
+relrewrite          | 0
+relfrozenxid        | 755
+relminmxid          | 1
+relacl              | 
+reloptions          | 
+relpartbound        | 
+
+
+
+postgres=# VACUUM visiting_user;
+VACUUM
+
+-- after vacuum
+postgres=# VACUUM visiting_user;
+VACUUM
+postgres=# SELECT                      
+t_xmin, 
+t_xmax, 
+tuple_data_split('visiting_user'::regclass, t_data, t_infomask, t_infomask2, t_bits) 
+FROM heap_page_items(get_raw_page('visiting_user', 0));
+ t_xmin | t_xmax |                 tuple_data_split                  
+--------+--------+---------------------------------------------------
+        |        | 
+    757 |      0 | {"\\x02000000","\\x073432","\\x1bbd6c1353930200"}
+(2 rows)
+
+
+postgres=# select relpages, 
+relpages * 8192 as total_bytes, 
+pg_relation_size('visiting_user') as relsize 
+FROM pg_class 
+WHERE relname = 'visiting_user';
+ relpages | total_bytes | relsize 
+----------+-------------+---------
+        1 |        8192 |    8192
+(1 row)
+```
