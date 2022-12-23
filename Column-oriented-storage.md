@@ -2,3 +2,4 @@ While a relational database is optimized for storing rows of data, typically for
 
 - https://aws.amazon.com/nosql/columnar/
 - https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-sort-key.html
+- https://docs.aws.amazon.com/redshift/latest/dg/t_Creating_tables.html
