@@ -5,7 +5,7 @@
 - https://stackoverflow.com/a/16649772/432903
 - https://aws.amazon.com/premiumsupport/knowledge-center/redshift-vacuum-performance/
 
-vaccum data
+vacuum data
 ---
 
 ```sql
@@ -66,7 +66,7 @@ order by 3;
 - https://stackoverflow.com/a/25998765/432903
 
 
-PG
+PG vacuum
 ---
 
 ```SQL
@@ -126,8 +126,6 @@ postgres=# VACUUM visiting_user;
 VACUUM
 
 -- after vacuum
-postgres=# VACUUM visiting_user;
-VACUUM
 postgres=# SELECT                      
 t_xmin, 
 t_xmax, 
