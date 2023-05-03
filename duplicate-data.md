@@ -13,7 +13,7 @@ create or replace table `my_table` as
             FROM `placement_views` pl
             JOIN `page_views` pg
             ON pl.visitor_id = page.visitor_id
-          ) SELECT * except(dup_id) FROM placement_views_dups WHERE dup_id = 1
+          ) SELECT * except(dup_id) FROM placement_views_dups WHERE dup_id in ( 1 )
         )
 )
 
